@@ -1,7 +1,8 @@
+# CPU-only PyTorch: Streamlit Cloud has no GPU, and the default build pulls in ~3 GB of CUDA libraries.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
 faiss-cpu~=1.11.0
 sentence-transformers~=5.0.0
-PyMuPDF==1.22.5
 numpy~=2.3.1
-pathlib~=1.0.1
 streamlit~=1.46.1
-openai~=1.95.1
+boto3==1.39.3

@@ -1,6 +1,4 @@
 import streamlit as st
-from openai import OpenAI
-import os
 from sentence_transformers import SentenceTransformer
 from rag_engine.llm_interface import get_answer_from_question
 
@@ -21,15 +19,13 @@ Ask a question about one of three loaded documents:
 - 🛡️ **GDPR Regulation**
 - 🦾 **Attention Is All You Need** (Transformer paper)
 
-This app uses **agentic AI routing** to classify your question and retrieve relevant text chunks using **local embeddings**, then passes that context to GPT-3.5 to generate an answer.
+This app uses **agentic AI routing** to classify your question and retrieve relevant text chunks using **local embeddings**, then passes that context to Claude to generate an answer.
 
 Try asking:
 - *“What is the Fourth Amendment about?”*
 - *“What rights do data subjects have?”*
 - *“What is positional encoding in transformers?”*
 """)
-
-client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 @st.cache_resource
 def load_model():
@@ -42,7 +38,7 @@ question = st.text_input("Ask a question about the Constitution, GDPR, or Transf
 if question:
     with st.spinner("Thinking..."):
         try:
-            result = get_answer_from_question(question, client, model)
+            result = get_answer_from_question(question, model)
             st.markdown(f"**Topic:** {result['visible_topic']}")
             st.markdown(f"**Answer:** {result['answer']}")
 

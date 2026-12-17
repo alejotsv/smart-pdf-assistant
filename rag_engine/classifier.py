@@ -1,6 +1,9 @@
-def gpt_classify_topic(question: str, openai_client) -> str:
+from rag_engine.llm import ask_claude
+
+
+def classify_topic(question: str) -> str:
     """
-    Uses GPT to classify the question into one of the supported domains.
+    Uses Claude to classify the question into one of the supported domains.
     Returns one of: 'constitution', 'gdpr', 'attention'
     """
     system_prompt = (
@@ -20,17 +23,9 @@ def gpt_classify_topic(question: str, openai_client) -> str:
         "Q: What does Article I describe? → constitution\n"
     )
 
-    response = openai_client.chat.completions.create(
-        model="gpt-3.5-turbo",
-        messages=[
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": question}
-        ],
-        max_tokens=5,
-        temperature=0
-    )
+    reply = ask_claude(system_prompt, question, max_tokens=20, temperature=0)
 
-    topic = response.choices[0].message.content.strip().lower()
+    topic = reply.strip().strip("'\"`.").lower()
     if topic not in {"constitution", "gdpr", "attention_is_all_you_need"}:
         return "unidentified"  # fallback
     return topic

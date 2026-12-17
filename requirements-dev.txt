@@ -1,0 +1,3 @@
+# Only needed to rebuild the search indexes (generate_index_*.py); the app doesn't use it.
+-r requirements.txt
+PyMuPDF
